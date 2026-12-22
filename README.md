@@ -1,4 +1,4 @@
-﻿# AI_Health
+# AI_Health
 
 A comprehensive, web-based AI healthcare diagnostic assistant combining multiple deep learning and machine learning models with **image segmentation**, **Grad-CAM visual explainability**, and **sensor API integration**.
 
@@ -23,6 +23,8 @@ AI_Health/
 ├── sensor_api.py                 # API endpoint for sensor/IoT data
 ├── diabetes.py                   # Diabetes prediction module
 ├── heart_app.py                  # Heart disease prediction module
+├── Dockerfile                    # Docker container configuration
+├── .dockerignore                 # Files excluded from Docker build context
 ├── requirements.txt              # Python package dependencies
 ├── .python-version               # Python version specification
 ├── database.db                   # SQLite database
@@ -45,11 +47,31 @@ AI_Health/
 └── results/                      # Evaluation outputs & visualizations
 ~~~
 
-## Setup & Installation
+## Quick Start with Docker (Recommended)
 
 1. **Clone the repository:**
    ~~~bash
-   git clone [https://github.com/bhavyasrivootla/AI_Health.git](https://github.com/bhavyasrivootla/AI_Health.git)
+   git clone https://github.com/bhavyasrivootla/AI_Health.git
+   cd AI_Health
+   ~~~
+
+2. **Add the trained model files:**
+   Download the model files from [Google Drive](https://drive.google.com/drive/folders/1tZ9_WfV0ADdDFmMEUhA_v74NCdUyyLC6?usp=sharing) and place them inside the `models/` folder.
+
+3. **Build and run the container:**
+   ~~~bash
+   docker build -t ai-health .
+   docker run -p 5000:5000 ai-health
+   ~~~
+
+4. **Open in browser:**
+   Visit `http://localhost:5000`
+
+## Manual Setup & Installation
+
+1. **Clone the repository:**
+   ~~~bash
+   git clone https://github.com/bhavyasrivootla/AI_Health.git
    cd AI_Health
    ~~~
 
@@ -69,16 +91,15 @@ AI_Health/
 
 4. **Add the excluded models & datasets:**
    Due to GitHub's file size limits, large trained models and datasets are excluded via `.gitignore`. Place your local copies in the following locations before running the app:
-   - `models/brain_tumor_cnn.keras`
+   - `models/` (download from [Google Drive](https://drive.google.com/drive/folders/1tZ9_WfV0ADdDFmMEUhA_v74NCdUyyLC6?usp=sharing))
    - `notebooks/brain_savedmodel/`
    - `COVID-19_Radiography_Dataset/` (required only if re-running training notebooks)
 
 5. **Run the application:**
    ~~~bash
-   python run.py
+   python app.py
    ~~~
-   *(Or run `python app.py`, depending on your preferred entry point.)*
-   Then open the local URL printed in the terminal (typically `[http://127.0.0.1:5000](http://127.0.0.1:5000)`) in your browser.
+   Then open `http://127.0.0.1:5000` in your browser.
 
 ## Tech Stack
 
@@ -86,6 +107,7 @@ AI_Health/
 - **Deep Learning & Explainability:** TensorFlow / Keras, EfficientNet, Image Segmentation, Grad-CAM
 - **Machine Learning & Data:** Scikit-learn, NumPy, Pandas, OpenCV / Pillow, Jupyter Notebooks
 - **Frontend:** HTML, CSS, JavaScript
+- **Containerization:** Docker
 
 ## Notes
 
