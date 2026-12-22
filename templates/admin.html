@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .card-box {
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .stat {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .form-control {
+        border-radius: 10px;
+    }
+
+    .table th,
+    .table td {
+        color: white;
+    }
+
+    .light-mode .table th,
+    .light-mode .table td {
+        color: black;
+    }
+
+    .badge-spec {
+        background: #6366f1;
+    }
+
+    .search-box {
+        max-width: 300px;
+    }
+</style>
+
+<h2 class="gradient-text mb-4">👨‍💼 Admin Dashboard</h2>
+
+<!-- ================= STATS ================= -->
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="glass card-box">
+            <h5>Total Doctors</h5>
+            <div class="stat">{{ doctors|length }}</div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="glass card-box">
+            <h5>System Status</h5>
+            <div class="stat text-success">Active</div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="glass card-box">
+            <h5>Admin</h5>
+            <div class="stat">{{ session.get("user") }}</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= CREATE DOCTOR ================= -->
+<div class="glass p-4 mb-4">
+
+    <h4 class="mb-3">➕ Create Doctor</h4>
+
+    <form method="POST">
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+                <input name="username" class="form-control" placeholder="Doctor Username" required>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <input name="password" type="password" class="form-control" placeholder="Password" required>
+            </div>
+
+            <!-- ✅ SPECIALIZATION -->
+            <div class="col-md-3 mb-3">
+                <select name="specialization" class="form-control" required>
+                    <option value="">Select Specialization</option>
+                    <option value="brain">Brain</option>
+                    <option value="chest">Chest</option>
+                    <option value="heart">Heart</option>
+                    <option value="diabetes">Diabetes</option>
+                </select>
+            </div>
+
+            <div class="col-md-1 mb-3">
+                <button class="btn btn-gradient w-100">+</button>
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- ================= SEARCH ================= -->
+<div class="mb-3">
+    <input type="text" id="searchInput" class="form-control search-box" placeholder="🔍 Search Doctor..."
+        onkeyup="filterDoctors()">
+</div>
+
+<!-- ================= DOCTOR LIST ================= -->
+<div class="glass p-4">
+
+    <h4 class="mb-3">👨‍⚕️ Doctors List</h4>
+
+    <table class="table table-hover" id="doctorTable">
+
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Username</th>
+                <th>Specialization</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for doc in doctors %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ doc[0] }}</td>
+
+                <!-- ✅ SPECIALIZATION DISPLAY -->
+                <td>
+                    <span class="badge badge-spec">
+                        {{ doc[1]|capitalize }}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="badge bg-success">Active</span>
+                </td>
+
+                <td>
+                    <form action="/delete_doctor" method="POST" style="display:inline;">
+                        <input type="hidden" name="username" value="{{ doc[0] }}">
+                        <button class="btn btn-danger btn-sm">
+                            🗑
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+    function filterDoctors() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let rows = document.querySelectorAll("#doctorTable tbody tr");
+
+        rows.forEach(row => {
+            let name = row.children[1].innerText.toLowerCase();
+            let spec = row.children[2].innerText.toLowerCase();
+
+            row.style.display = (name.includes(input) || spec.includes(input)) ? "" : "none";
+        });
+    }
+</script>
+
+{% endblock %}

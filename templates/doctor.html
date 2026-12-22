@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .table th,
+    .table td {
+        color: white;
+    }
+
+    .light-mode .table th,
+    .light-mode .table td {
+        color: black;
+    }
+
+    .badge-high {
+        background: #dc2626;
+    }
+
+    .badge-low {
+        background: #16a34a;
+    }
+</style>
+
+<h2 class="gradient-text mb-4">
+    👨‍⚕️ Doctor Dashboard ({{ spec|capitalize }} Specialist)
+</h2>
+
+<div class="glass p-4">
+
+    <table class="table table-hover">
+
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Category</th>
+                <th>Disease</th>
+                <th>Confidence</th>
+                <th>Severity</th>
+                <th>Advice</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for r in reports %}
+            <tr>
+
+                <td>{{ r[1] }}</td>
+                <td>{{ r[2] }}</td>
+                <td>{{ r[3] }}</td>
+                <td>{{ r[4] }}%</td>
+
+                <td>
+                    {% if r[5] == "Severe" %}
+                    <span class="badge badge-high">Severe</span>
+                    {% else %}
+                    <span class="badge badge-low">{{ r[5] }}</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <form method="POST" action="/add_advice">
+                        <input type="hidden" name="report_id" value="{{ r[0] }}">
+                        <input name="advice" class="form-control mb-1" placeholder="Write advice..." required>
+                        <button class="btn btn-sm btn-gradient w-100">
+                            Submit
+                        </button>
+                    </form>
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

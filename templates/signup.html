@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Signup | AI Healthcare{% endblock %}
+
+{% block content %}
+
+<style>
+    .signup-box {
+        max-width: 400px;
+        margin: auto;
+        margin-top: 80px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+    }
+
+    .form-control::placeholder {
+        color: #ccc;
+    }
+
+    .light-mode .form-control {
+        background: #f1f1f1;
+        color: black;
+    }
+
+    .btn-signup {
+        border-radius: 25px;
+        padding: 10px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="signup-box glass p-4" data-aos="zoom-in">
+
+    <h2 class="text-center mb-4 gradient-text">Create Account</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <input name="username" class="form-control" placeholder="Username" required>
+        </div>
+
+        <div class="mb-3">
+            <input type="password" name="password" class="form-control" placeholder="Password" required>
+        </div>
+
+        <button class="btn btn-success w-100 btn-signup">
+            Signup
+        </button>
+
+    </form>
+
+    <p class="text-center mt-3">
+        Already have an account?
+        <a href="/login" class="text-info">Login</a>
+    </p>
+
+</div>
+
+{% endblock %}

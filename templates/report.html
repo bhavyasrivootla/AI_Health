@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="glass p-4">
+
+    <h3 class="gradient-text">📊 Full Medical Report</h3>
+
+    <p><b>Prediction:</b> {{ prediction }}</p>
+    <p><b>Confidence:</b> {{ confidence }}%</p>
+
+    {% if severity %}
+    <p><b>Severity:</b> {{ severity }}</p>
+    {% endif %}
+
+    {% if infection %}
+    <p><b>Infection:</b> {{ infection }}</p>
+    {% endif %}
+
+    {% if gradcam %}
+    <h5>🔥 Grad-CAM</h5>
+    <img src="{{ gradcam }}" class="img-fluid">
+    {% endif %}
+
+    {% if segmentation %}
+    <h5>🫁 Segmentation</h5>
+    <img src="{{ segmentation }}" class="img-fluid">
+    {% endif %}
+
+    <hr>
+
+    <h4>🧠 Insights</h4>
+
+    <p><b>Effects:</b> {{ effects }}</p>
+    <p><b>Complications:</b> {{ complications }}</p>
+    <p><b>Precautions:</b> {{ precautions }}</p>
+    <p><b>Lifestyle:</b> {{ lifestyle }}</p>
+
+    <hr>
+
+    <h4>👨‍⚕️ Doctor Advice</h4>
+    <p>{{ consultation }}</p>
+
+</div>
+
+{% endblock %}

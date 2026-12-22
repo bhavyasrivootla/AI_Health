@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="gradient-text">📜 Patient History</h2>
+
+<div class="glass p-3">
+
+    <table class="table text-white">
+
+        <tr>
+            <th>Date</th>
+            <th>Disease</th>
+            <th>Confidence</th>
+            <th>Action</th>
+        </tr>
+
+        {% for r in reports %}
+        <tr>
+            <td>{{ r[3] }}</td>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}%</td>
+            <td>
+                <a href="/report/{{ r[0] }}" class="btn btn-sm btn-info">
+                    View
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

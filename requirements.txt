@@ -1,0 +1,10 @@
+tensorflow
+gradio
+fastapi
+pydantic
+typing-extensions
+numpy
+opencv-python
+pillow
+joblib
+requests

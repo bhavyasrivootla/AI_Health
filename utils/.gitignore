@@ -1,0 +1,30 @@
+# Virtual environments
+AI_health/.venv/
+AI_health/.venv_old/
+AI_health/venv/
+
+# Large datasets
+AI_health/data/raw/
+AI_health/COVID-19_Radiography_Dataset/
+
+# Large AI models
+AI_health/models/
+AI_health/notebooks/brain_savedmodel/
+
+# Databases and sensitive files
+AI_health/*.db
+AI_health/**/*.db
+AI_health/.env
+AI_health/Brain_Tumor_Report_1771711676.pdf
+
+# Python cache
+AI_health/__pycache__/
+AI_health/**/__pycache__/
+AI_health/**/*.pyc
+
+# Generated AI images
+AI_health/static/uploads/
+
+# Unnecessary files
+__MACOSX/
+*.lnk

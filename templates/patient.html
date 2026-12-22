@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .dashboard-title {
+        font-weight: 700;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+    }
+
+    .light-mode .form-control {
+        background: #f1f1f1;
+        color: black;
+    }
+
+    .category-card {
+        cursor: pointer;
+        padding: 20px;
+        border-radius: 15px;
+        transition: 0.3s;
+        text-align: center;
+        border: 2px solid transparent;
+    }
+
+    .category-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .category-card.active {
+        border: 2px solid #38bdf8;
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+    }
+
+    .category-icon {
+        font-size: 30px;
+    }
+
+    .img-preview {
+        border-radius: 15px;
+        margin-top: 10px;
+        max-height: 250px;
+        object-fit: cover;
+    }
+
+    .insight-box {
+        border-left: 4px solid #38bdf8;
+        padding-left: 10px;
+        margin-bottom: 10px;
+    }
+
+    .insight-box {
+        border-left: 4px solid #38bdf8;
+        padding-left: 10px;
+        margin-bottom: 8px;
+    }
+</style>
+
+<h2 class="dashboard-title mb-4 gradient-text">🧑 Patient Dashboard</h2>
+
+<!-- ================= FORM ================= -->
+<div class="glass p-4 mb-4">
+
+    <form method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <input type="text" name="name" placeholder="Name" class="form-control" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <input type="number" name="age" placeholder="Age" class="form-control" required>
+            </div>
+        </div>
+
+        <input type="hidden" name="category" id="category">
+
+        <!-- CATEGORY -->
+        <div class="row text-center mb-3">
+
+            <div class="col-md-3" onclick="selectCategory(this,'brain')">
+                <div class="glass category-card">
+                    🧠<br>Brain MRI
+                </div>
+            </div>
+
+            <div class="col-md-3" onclick="selectCategory(this,'chest')">
+                <div class="glass category-card">
+                    🫁<br>Chest X-ray
+                </div>
+            </div>
+
+            <div class="col-md-3" onclick="selectCategory(this,'heart')">
+                <div class="glass category-card">
+                    ❤️<br>Heart
+                </div>
+            </div>
+
+            <div class="col-md-3" onclick="selectCategory(this,'diabetes')">
+                <div class="glass category-card">
+                    🩸<br>Diabetes
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FILE INPUT -->
+        <div id="fileInput" class="mb-3" style="display:none;">
+            <input type="file" name="file" class="form-control" onchange="previewImage(event)">
+            <img id="preview" class="img-preview d-none">
+        </div>
+
+        <!-- HEART -->
+        <div id="heartForm" style="display:none;">
+            <input name="sex" class="form-control mb-2" placeholder="Sex (0/1)">
+            <input name="bp" class="form-control mb-2" placeholder="Blood Pressure">
+            <input name="chol" class="form-control mb-2" placeholder="Cholesterol">
+            <input name="smoke" class="form-control mb-2" placeholder="Smoking (0/1)">
+            <input name="diabetes" class="form-control mb-2" placeholder="Diabetes (0/1)">
+            <input name="family" class="form-control mb-2" placeholder="Family History (0/1)">
+            <input name="bmi" class="form-control mb-2" placeholder="BMI">
+        </div>
+
+        <!-- DIABETES -->
+        <div id="diabetesForm" style="display:none;">
+            <input name="preg" class="form-control mb-2" placeholder="Pregnancies">
+            <input name="glucose" class="form-control mb-2" placeholder="Glucose">
+            <input name="bp" class="form-control mb-2" placeholder="Blood Pressure">
+            <input name="skin" class="form-control mb-2" placeholder="Skin Thickness">
+            <input name="insulin" class="form-control mb-2" placeholder="Insulin">
+            <input name="bmi" class="form-control mb-2" placeholder="BMI">
+            <input name="dpf" class="form-control mb-2" placeholder="Diabetes Pedigree Function">
+            <input name="age_diabetes" class="form-control mb-2" placeholder="Age">
+        </div>
+
+        <button class="btn btn-gradient w-100 mt-3">🚀 Analyze</button>
+
+    </form>
+</div>
+
+{% if prediction %}
+
+<!-- ================= RESULTS ================= -->
+<div class="glass p-4 mb-4">
+
+    <h4 class="gradient-text">📊 AI Results</h4>
+
+    <p><b>Prediction:</b> {{ prediction }}</p>
+
+    <p><b>Confidence:</b> {{ confidence }}%</p>
+
+    <div class="progress mb-3">
+        <div class="progress-bar bg-success" style="width: {{ confidence }}%"></div>
+    </div>
+
+    <!-- RISK -->
+    {% if risk %}
+    {% if "HIGH" in risk %}
+    <span class="badge badge-high">🔴 {{ risk }}</span>
+    {% else %}
+    <span class="badge badge-low">🟢 {{ risk }}</span>
+    {% endif %}
+    {% endif %}
+
+    <!-- SEVERITY -->
+    {% if severity %}
+    <p class="mt-2"><b>Severity:</b> {{ severity }}</p>
+    {% endif %}
+
+    <!-- INFECTION -->
+    {% if infection %}
+    <p><b>Infection:</b> {{ infection }}</p>
+    {% endif %}
+
+</div>
+
+<!-- ================= IMAGES ================= -->
+<div class="row">
+
+    {% if gradcam %}
+    <div class="col-md-6">
+        <div class="glass p-3">
+            <h5>🔥 Grad-CAM</h5>
+            <img src="{{ gradcam }}" class="img-fluid img-preview">
+        </div>
+    </div>
+    {% endif %}
+
+    {% if segmentation %}
+    <div class="col-md-6">
+        <div class="glass p-3">
+            <h5>🫁 Segmentation</h5>
+            <img src="{{ segmentation }}" class="img-fluid img-preview">
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<!-- ================= INSIGHTS ================= -->
+<div class="glass mt-4 p-4">
+
+    <h4 class="gradient-text">🧠 AI Clinical Insights</h4>
+
+    <h5>Effects</h5>
+    {% for e in effects %}
+    <div class="insight-box">• {{ e }}</div>
+    {% endfor %}
+
+    <h5>Complications</h5>
+    {% for c in complications %}
+    <div class="insight-box">• {{ c }}</div>
+    {% endfor %}
+
+    <h5>Precautions</h5>
+    {% for p in precautions %}
+    <div class="insight-box">• {{ p }}</div>
+    {% endfor %}
+
+    <h5>Lifestyle</h5>
+    {% for l in lifestyle %}
+    <div class="insight-box">• {{ l }}</div>
+    {% endfor %}
+
+    <h5>Doctor Advice</h5>
+    {% for d in consultation %}
+    <div class="insight-box">• {{ d }}</div>
+    {% endfor %}
+
+</div>
+
+
+{% endif %}
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+    function selectCategory(el, value) {
+
+        document.getElementById("category").value = value;
+
+        document.querySelectorAll(".category-card").forEach(c => {
+            c.classList.remove("active");
+        });
+
+        el.querySelector(".category-card").classList.add("active");
+
+        // hide all
+        document.getElementById("fileInput").style.display = "none";
+        document.getElementById("heartForm").style.display = "none";
+        document.getElementById("diabetesForm").style.display = "none";
+
+        if (value === "brain" || value === "chest") {
+            document.getElementById("fileInput").style.display = "block";
+        }
+
+        if (value === "heart") {
+            document.getElementById("heartForm").style.display = "block";
+        }
+
+        if (value === "diabetes") {
+            document.getElementById("diabetesForm").style.display = "block";
+        }
+    }
+
+    // IMAGE PREVIEW
+    function previewImage(event) {
+        const img = document.getElementById("preview");
+        img.src = URL.createObjectURL(event.target.files[0]);
+        img.classList.remove("d-none");
+    }
+
+</script>
+
+<script>
+    function validateForm() {
+        const category = document.getElementById("category").value;
+
+        if (!category) {
+            alert("Please select a category!");
+            return false;
+        }
+
+        showLoader();
+        return true;
+    }
+</script>
+
+{% endblock %}
